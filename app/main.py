@@ -1,7 +1,10 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
-from app.database import Base
+from app.models import Base
 from app.routers import expenses
+from app.database import engine
+
+
 
 
 
@@ -13,7 +16,7 @@ async def lifespan(app):
 
 app = FastAPI(lifespan=lifespan)
 
-app.incloude_router(expenses.router)
+app.include_router(expenses.router)
 
 @app.get("/health")
 async def health():

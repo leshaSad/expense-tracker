@@ -10,6 +10,6 @@ class ExpenseRead(BaseModel):
     id: int
     user_id: int
     description: str
-    amoutn: float
+    amount: float
     created_at: datetime
     model_config = {"from_attributes": True}

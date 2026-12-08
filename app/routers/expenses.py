@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Deepends
+from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import get_session
 from app.models import Expense
@@ -11,7 +11,7 @@ router = APIRouter(prefix="/expenses", tags=["expenses"])
 @router.post("", response_model=ExpenseRead, status_code=201)
 async def create_expense(
     payload: ExpenseCreate,
-    session: AsyncSession = Deepends(get_session)
+    session: AsyncSession = Depends(get_session)
         ):
     expense = Expense(**payload.model_dump())
     session.add(expense)
@@ -23,7 +23,7 @@ async def create_expense(
 @router.get("/today")
 async def get_today_total(
     user_id: int,
-    session: AsyncSession = Deepends(get_session)
+    session: AsyncSession = Depends(get_session)
     ):
     today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
 

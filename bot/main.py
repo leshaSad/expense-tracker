@@ -39,7 +39,7 @@ async def handel_expense(message: Message):
             "description": parts[0],
             "amount": amount
         })
-                await client.post("/expenses", json={"user_id": message.from_useer.id, "description": parts[0], "amount": amount})
+                await client.post("/expenses", json={"user_id": message.from_user.id, "description": parts[0], "amount": amount})
                 if r.status_code == 201:
                     await message.answer(f"Записал: {parts[0]} — {amount} руб.")
 

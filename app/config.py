@@ -9,4 +9,4 @@ class Settings(BaseSettings):
 
 
 
-settings = Settings()ы
+settings = Settings()

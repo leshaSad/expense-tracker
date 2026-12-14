@@ -1,4 +1,5 @@
 import datetime
+
 from sqlalchemy import BigInteger, DateTime, Numeric, String, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 

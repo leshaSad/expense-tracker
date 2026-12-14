@@ -1,10 +1,12 @@
+from datetime import UTC, datetime
+
 from fastapi import APIRouter, Depends
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.database import get_session
 from app.models import Expense
 from app.schemas import ExpenseCreate, ExpenseRead
-from sqlalchemy import select, func
-from datetime import datetime, timezone
 
 router = APIRouter(prefix="/expenses", tags=["expenses"])
 
@@ -25,7 +27,7 @@ async def get_today_total(
     user_id: int,
     session: AsyncSession = Depends(get_session)
     ):
-    today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    today_start = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
 
     total = await session.scalar(
     select(func.coalesce(func.sum(Expense.amount), 0))

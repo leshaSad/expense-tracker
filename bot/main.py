@@ -1,10 +1,12 @@
+import asyncio
+import logging
+
+import httpx
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import Command
 from aiogram.types import Message
-import httpx
-import asyncio
+
 from app.config import settings
-import logging
 
 logging.basicConfig(level=logging.INFO)
 bot = Bot(token=settings.bot_token)
@@ -20,6 +22,8 @@ async def today(message: Message):
     async with httpx.AsyncClient(base_url=settings.api_url) as client:
         r = await client.get("/expenses/today", params={"user_id": message.from_user.id})
         r.status_code
+    total = r.json()["total"]
+    await message.answer(f"За сегодня потрачено: {total} руб.")
 
 @dp.message(F.text)
 async def handel_expense(message: Message):
